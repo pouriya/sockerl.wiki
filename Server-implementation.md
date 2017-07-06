@@ -1,2 +1,2 @@
 
-![server architecture](https://github.com/Pouriya-Jahanbakhsh/sockerl/priv/architectures/server.png)
+![server architecture](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/priv/architectures/server.png)
