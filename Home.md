@@ -11,4 +11,5 @@
 > * Accepts standard OTP `sys` debug options for Acceptors and Connections for generating clean debug output.  
 > * By implementing `sockerl` behavior, you have robust and fast server or connection pool.  
 > * Simple API for controlling crash of connection processes.  
+
 All features not listed here.  
