@@ -1,10 +1,14 @@
-# Download
+# Download source
 
 ##### Git
 ```sh
 ~ $ git clone --branch 17.7.3 https://github.com/Pouriya-Jahanbakhsh/sockerl.git
 ```
 
+# Download compiled
+For compiled source and its dependencies download **lib.tar.gz** from [**Releases**](https://github.com/Pouriya-Jahanbakhsh/sockerl/releases)
+
+# Use as dependency
 
 ##### Rebar3
 Put this in `deps` in `rebar.config`:
