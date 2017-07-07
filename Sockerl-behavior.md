@@ -138,3 +138,29 @@ Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`
 
 
 #### timeout/2
+When you specified `{'timeout', N :: timeout()}` in `CallbackRetOpts`, connection process waits N mili-seconds for receiving any Erlang message, if did not receive any message, Process calls `YourCallbackModule:timeout(State, Metadata)`.  
+Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.  
+
+
+
+
+
+#### srtimeout/2
+When you specified `{'srtimeout', N :: timeout()}` in `CallbackRetOpts`, connection process waits N mili-seconds for receiving any packet from passive socket, if did not receive any packet, Process calls `YourCallbackModule:srtimeout(State, Metadata)`.  
+Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.  
+
+
+
+
+
+#### terminate/3
+When connection process terminated (for any reason, for example disconnecting, `'badmactch`' error in your code, etc), Process calls `YourCallbackModule:terminate(TerminateReason, State, Metadata)`.
+Return value can be anything.  
+
+
+
+
+
+#### code_change/3
+In upgrading code, connection process calls `YourCallbackModule:code_change(Term, State, Term)`.  
+Return value should be `{'ok', State_or_NewState}`.
