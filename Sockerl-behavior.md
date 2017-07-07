@@ -26,8 +26,38 @@ In server side when a server-acceptor accepts new connection, gives connected so
 Pool supervisor gives this socket to new process for controlling its different behaviors, (handling calls, cast, received packets, etc) so every connected socket has its own process. New process before doing anything calls `connector_init/2` once.  
 It passes returned `State` of `listen_init/2` as first argument. If `listen_init/2` returns just 'ok', It passes `InitArg` instead. Second argument is `Metadata` that i will explain it blow.  
 In Client side (When you implemented client) first argument always is your `InitArg`.  
-Return values of `connector_init/2` can be `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, '{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}` and `'ignore'`.  
-Metadata is an Erlang record containig useful values.  
+Return values of `connector_init/2` can be `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}` and `'ignore'`.  
+`CallbackRetOpts` is:  
+```erlang
+-type return_options() :: [] | [return_option()].
+-type return_option() :: {packet, Pkt :: any()} % When connection process gets this from your
+                       % callback function, Sends packet through socket.
+                       % Type of Pkt depends on transporter module, for sockerl_tcp_transporter
+                       % and sockerl_ssl_transporter it's string() or binary().
+
+                       | {state, State :: any()} % This is your state data, if in connector_init
+                       % you don't return it, your state will be atom 'undefined'.
+ 
+                       | {timeout, timeout()} % When connection process gets this from your
+                       % callback function, Waits specified mili-seconds for Erlang message, if
+                       % did not receive any message, process will call function timeout/2.
+
+                       | {srtimeout, timeout} % When connection process gets this from your
+                       % callback function, Waits specified mili-seconds for receiving packet from
+                       % socket, if did not receive any packet, process will call function srtimeout/2.
+
+                       | {reply, From :: {ref(), pid()}, Msg :: any()} % When connection process gets
+                       % this from your callback function, Sends Msg to given pid with given reference.
+                       % This is useful in return of handle_call/4 callback function.
+
+                       | {length, N :: non_neg_integer()} % Connection process will receive N bytes from 
+                       % passive socket in next socket receiving.
+
+                       | {setopts, Opts :: list()} % Sets options Opts to socket.
+                       | {transporter, module()} % Changes transporter module dynamically
+                       | {socket, Sock :: any()}. % Changes socket dynamically
+```
+Metadata is an Erlang record containing useful values.  
 ```erlang
 #sockerl_metadata{socket         % Socket connection.
                  ,timeout        % last defined timeout, default is 'infinity'.
