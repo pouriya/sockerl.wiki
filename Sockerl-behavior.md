@@ -26,7 +26,7 @@ In server side when a server-acceptor accepts new connection, gives connected so
 Pool supervisor gives this socket to new process for controlling its different behaviors, (handling calls, cast, received packets, etc) so every connected socket has its own process. New process before doing anything calls `connector_init/2` once.  
 It passes returned `State` of `listen_init/2` as first argument. If `listen_init/2` returns just 'ok', It passes `InitArg` instead. Second argument is `Metadata` that i will explain it blow.  
 In Client side (When you implemented client) first argument always is your `InitArg`.  
-Return values of `connector_init/2` can be `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}` and `'ignore'`.  
+Return value of `connector_init/2` can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}` and `'ignore'`.  
 `CallbackRetOpts` is:  
 ```erlang
 -type return_options() :: [] | [return_option()].
@@ -84,12 +84,16 @@ If you don't want to define metadata record or include it, use API of [sockerl_m
 When connection process receives packet from socket (in server implementation or client, for passive or acrtive sockets) calls `YourCallbackModule:handle_packet(Pkt, State, Metadata)`.  
 `Pkt` is received packet and State is your last specified state in return of other callbacks or atom 'undefined'.  
 If you specified some options in previous called callbacks and you don't want to change their values in other callback calls, don't re-specify them, because their value is kept for next calls.  
-For example in blow code i will send received packet back to the connection and increase last timeout if last timeout is mili-seconds:  
+For example in blow code i will send received packet back to the connection and increase last timeout if last timeout is in mili-seconds:  
 ```erlang
 handle_packet(Pkt, _State, #sockerl_metadata{timeout = infinity}) ->
     {ok, [{packet, Pkt}]};
-handle_packet(Pkt
-             ,_State
-             ,#sockerl_metadata{timeout = T}) when erlang:is_integer(T) ->
+handle_packet(Pkt, _State ,#sockerl_metadata{timeout = T}) ->
     {ok, [{packet, Pkt}, {timeout, T+1}]}.
 ```
+
+
+#### handle_disconnect/2
+When socket connection closed by other side, connection process will call `YourCallbackModule:handle_disconnect(State, Metadata)`.  
+Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.
+
