@@ -9,7 +9,7 @@ Sockerl is an advanced Erlang/Elixir socket library for TCP protocols and provid
 
 * In server and client implementation every connection has its own process and Sockerl provides useful and simple API for accessing them and sending data through them or sending Erlang message to them, closing them etc.  
 
-* Every process calls `handle_call` function from your callback module for call requests, calls `handle_cast` function for cast requests, calls `handle_event` function for incoming events, calls `terminate` function for termination, calls `timeout` function for timeouts, calls `srtimeout` function for socket-receive-timeouts, etc. Also you don't need to handle [system messsages](http://erlang.org/doc/design_principles/spec_proc.html#msg). 
+* Every process calls `handle_call` function of your callback module for call requests, calls `handle_cast` function for cast requests, calls `handle_event` function for incoming events, calls `terminate` function for termination, calls `timeout` function for timeouts, calls `srtimeout` function for socket-receive-timeouts, etc. Also you don't need to handle [system messages](http://erlang.org/doc/design_principles/spec_proc.html#msg). 
 
 * Acceptors and Connectors have been written as `Special Erlang process` and they are faster than `gen_server`, `gen_fsm`, etc.  
 
