@@ -6,9 +6,11 @@ Sockerl will call functions of your module in different states for different thi
 
 
 #### listen_init/2
-A server can be started with one of `sockerl:start_link_server/3-4-5`. One of mandatory arguments is `InitArgument` which can be any Erlang term you want.  
-Sockerl server will pass this argument to `listen_init/2` as first argument. Second argument is listen socket for the server.  
+A server can be started with one of `sockerl:start_link_server/3-4-5` functions. One of mandatory arguments is `InitArgument` which can be any Erlang term you want.  
+Sockerl server will pass this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
 `listen_init` should return one of `'ok'`, `{'ok', State}`, `{'stop', Reason}` and `'ignore'`.  
+`State` is your own data which you want to use or change or increase or decrease, etc in future.  
+For executing other callbacks, Sockerl will give them `State`.  
 Example:  
 ```erlang
 -module(my_server).
@@ -25,5 +27,13 @@ start_link(ServerName, ServerPort) ->
 
 listen_init(ServerName, ListenSock) ->
     io:format("Server ~p binded to Socket ~p~n", [ServerName, ListenSock]),
-    {ok, {ServerName, 0}}
- ```
+    State = {ServerName, 0},
+    {ok, State}.
+```
+You will see usage of `State` in above code in explaining next callback function.  
+This callback in mandatory for server implementation.  
+
+
+
+
+#### connector_init/2
