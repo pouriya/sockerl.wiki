@@ -8,7 +8,11 @@ Sockerl will call functions of your module in different states for different thi
 #### listen_init/2
 A server can be started with one of `sockerl:start_link_server/3-4-5` functions. One of mandatory arguments is `InitArgument` which can be any Erlang term you want.  
 Sockerl server will pass this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
-`listen_init` should return one of `'ok'`, `{'ok', State}`, `{'stop', Reason}` and `'ignore'`.  
+`listen_init` should return one of  
+`'ok'`  
+`{'ok', State}`  
+`{'stop', Reason}`  
+`'ignore'`  
 `State` is your own data which you want to use or change or increase or decrease, etc in future.  
 For executing other callbacks, Sockerl will give them `State`.  
 If it returns `{'stop', Reason}`, entire server will crash with reason `Reason`.  
@@ -26,7 +30,14 @@ In server side when a server-acceptor accepts new connection, gives connected so
 Pool supervisor gives this socket to new process for controlling its different behaviors, (handling calls, cast, received packets, etc) so every connected socket has its own process. New process before doing anything calls `connector_init/2` once.  
 It passes returned `State` of `listen_init/2` as first argument. If `listen_init/2` returns just 'ok', It passes `InitArg` instead. Second argument is `Metadata` that i will explain it blow.  
 In Client side (When you implemented client) first argument always is your `InitArg`.  
-Return value of `connector_init/2` can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}` and `'ignore'`.  
+Return value of `connector_init/2` can be one of  
+`'ok'`  
+`{'ok', CallbackRetOpts}`  
+`{'stop', Reason}`  
+`{'stop', Reason, CallbackRetOpts}`  
+`'close'`  
+`{'close', CallbackRetOpts}`  
+`'ignore'`  
 `CallbackRetOpts` is:  
 ```erlang
 -type return_options() :: [] | [return_option()].
@@ -80,11 +91,21 @@ Metadata is an Erlang record containing useful values.
 
 If you don't want to define metadata record or include it, use API of [sockerl_metadata](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/src/sockerl_metadata.erl) module.  
 
+
+
+
+
 #### handle_packet/3
 When connection process receives packet from socket (in server implementation or client, for passive or acrtive sockets) calls `YourCallbackModule:handle_packet(Pkt, State, Metadata)`.  
 `Pkt` is received packet and State is your last specified state in return of other callbacks or atom 'undefined'.  
 If you specified some options in previous called callbacks and you don't want to change their values in other callback calls, don't re-specify them, because their value is kept for next calls.  
-Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.  
+Return value can be one of  
+`'ok'`  
+`{'ok', CallbackRetOpts}`  
+`{'stop', Reason}`  
+`{'stop', Reason, CallbackRetOpts}`  
+`'close'`  
+`{'close', CallbackRetOpts}`  
 For example in blow code i will send received packet back to the connection and increase last timeout if last timeout is in mili-seconds:  
 ```erlang
 handle_packet(Pkt, _State, #sockerl_metadata{timeout = infinity}) ->
@@ -99,7 +120,13 @@ handle_packet(Pkt, _State ,#sockerl_metadata{timeout = T}) ->
 
 #### handle_disconnect/2
 When socket connection closed by other side, connection process will call `YourCallbackModule:handle_disconnect(State, Metadata)`.  
-Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.
+Return value can be one of  
+`'ok'`  
+`{'ok', CallbackRetOpts}`  
+`{'stop', Reason}`  
+`{'stop', Reason, CallbackRetOpts}`  
+`'close'`  
+`{'close', CallbackRetOpts}`  
 
 
 
@@ -107,7 +134,13 @@ Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`
 
 #### handle_call/4
 When connection process receives call request (request which made from `gen_server:call/2-3` or `gen:call/3-4`), Calls `YourCallbackModule:handle_call(Request, From, State, Metadata)`.  
-Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.  
+Return value can be one of  
+`'ok'`  
+`{'ok', CallbackRetOpts}`  
+`{'stop', Reason}`  
+`{'stop', Reason, CallbackRetOpts}`  
+`'close'`  
+`{'close', CallbackRetOpts}`  
 
 
 
@@ -115,7 +148,13 @@ Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`
 
 #### handle_cast/3
 When connection process receives a cast message (message which made from `gen_server:cast/2`), Calls `YourCallbackModule:handle_cast(Msg, State, Metadata)`.  
-Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.  
+Return value can be one of  
+`'ok'`  
+`{'ok', CallbackRetOpts}`  
+`{'stop', Reason}`  
+`{'stop', Reason, CallbackRetOpts}`  
+`'close'`  
+`{'close', CallbackRetOpts}`  
 
 
 
@@ -123,7 +162,13 @@ Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`
 
 #### handle_event/3
 When connection process receives an event (message in form of `{'$gen_event', Event}`), Calls `YourCallbackModule:handle_event(Event, State, Metadata)`.  
-Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.  
+Return value can be one of  
+`'ok'`  
+`{'ok', CallbackRetOpts}`  
+`{'stop', Reason}`  
+`{'stop', Reason, CallbackRetOpts}`  
+`'close'`  
+`{'close', CallbackRetOpts}`  
 
 
 
@@ -131,7 +176,13 @@ Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`
 
 #### handle_info/3
 When connection process receives a message which is not a call request, cast message or event, Calls `YourCallbackModule:handle_info(Msg, State, Metadata)`.  
-Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.  
+Return value can be one of  
+`'ok'`  
+`{'ok', CallbackRetOpts}`  
+`{'stop', Reason}`  
+`{'stop', Reason, CallbackRetOpts}`  
+`'close'`  
+`{'close', CallbackRetOpts}`  
 
 
 
@@ -139,7 +190,13 @@ Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`
 
 #### timeout/2
 When you specified `{'timeout', N :: timeout()}` in `CallbackRetOpts`, connection process waits N mili-seconds for receiving any Erlang message, if did not receive any message, Process calls `YourCallbackModule:timeout(State, Metadata)`.  
-Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.  
+Return value can be one of  
+`'ok'`  
+`{'ok', CallbackRetOpts}`  
+`{'stop', Reason}`  
+`{'stop', Reason, CallbackRetOpts}`  
+`'close'`  
+`{'close', CallbackRetOpts}`  
 
 
 
@@ -147,7 +204,13 @@ Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`
 
 #### srtimeout/2
 When you specified `{'srtimeout', N :: timeout()}` in `CallbackRetOpts`, connection process waits N mili-seconds for receiving any packet from passive socket, if did not receive any packet, Process calls `YourCallbackModule:srtimeout(State, Metadata)`.  
-Return value can be one of `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, `{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}`.  
+Return value can be one of  
+`'ok'`  
+`{'ok', CallbackRetOpts}`  
+`{'stop', Reason}`  
+`{'stop', Reason, CallbackRetOpts}`  
+`'close'`  
+`{'close', CallbackRetOpts}`  
 
 
 
