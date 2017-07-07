@@ -25,8 +25,8 @@ In server side when a server-acceptor accepts new connection, gives connected so
 
 Pool supervisor gives this socket to new process for controlling its different behaviors, (handling calls, cast, received packets, etc) so every connected socket has its own process. New process before doing anything calls `connector_init/2` once.  
 It passes returned `State` of `listen_init/2` as first argument. If `listen_init/2` returns just 'ok', It passes `InitArg` instead. Second argument is `Metadata` that i will explain it blow.  
-In Client side (When you implemented client) first argument always is your `InitArg`.
-return values of `connector_init/2` can be `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, '{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}` and `'ignore'`.  
+In Client side (When you implemented client) first argument always is your `InitArg`.  
+Return values of `connector_init/2` can be `'ok'`, `{'ok', CallbackRetOpts}`, `{'stop', Reason}`, '{'stop', Reason, CallbackRetOpts}`, `'close'`, `{'close', CallbackRetOpts}` and `'ignore'`.  
 Metadata is an Erlang record containig useful values.  
 ```erlang
 #sockerl_metadata{socket         % Socket connection.
