@@ -74,3 +74,5 @@ Metadata is an Erlang record containing useful values.
                                  % be 'connector_init' and after that it's last callback
                                  % which process calls.
 ```
+
+If you don't want to define metadata record or include it, use API of [sockerl_metadata](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/src/sockerl.erl) module.
