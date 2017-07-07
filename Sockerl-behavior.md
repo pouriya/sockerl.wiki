@@ -75,4 +75,4 @@ Metadata is an Erlang record containing useful values.
                                  % which process calls.
 ```
 
-If you don't want to define metadata record or include it, use API of [sockerl_metadata](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/src/sockerl.erl) module.
+If you don't want to define metadata record or include it, use API of [sockerl_metadata](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/src/sockerl_metadata.erl) module.
