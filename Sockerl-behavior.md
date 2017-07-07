@@ -41,10 +41,12 @@ Return values of `connector_init/2` can be `'ok'`, `{'ok', CallbackRetOpts}`, `{
                        | {timeout, timeout()} % When connection process gets this from your
                        % callback function, Waits specified mili-seconds for Erlang message, if
                        % did not receive any message, process will call function timeout/2.
+                       % Default is 'infinity'.
 
                        | {srtimeout, timeout} % When connection process gets this from your
                        % callback function, Waits specified mili-seconds for receiving packet from
                        % socket, if did not receive any packet, process will call function srtimeout/2.
+                       % Default is 'infinity'.
 
                        | {reply, From :: {ref(), pid()}, Msg :: any()} % When connection process gets
                        % this from your callback function, Sends Msg to given pid with given reference.
@@ -52,6 +54,7 @@ Return values of `connector_init/2` can be `'ok'`, `{'ok', CallbackRetOpts}`, `{
 
                        | {length, N :: non_neg_integer()} % Connection process will receive N bytes from 
                        % passive socket in next socket receiving.
+                       % Default is 0 which means: read all available data from socket buffer.
 
                        | {setopts, Opts :: list()} % Sets options Opts to socket.
                        | {transporter, module()} % Changes transporter module dynamically
@@ -75,4 +78,9 @@ Metadata is an Erlang record containing useful values.
                                  % which process calls.
 ```
 
-If you don't want to define metadata record or include it, use API of [sockerl_metadata](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/src/sockerl_metadata.erl) module.
+If you don't want to define metadata record or include it, use API of [sockerl_metadata](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/src/sockerl_metadata.erl) module.  
+
+#### handle_packet/3
+When connection process receives packet from socket (in server implementation or client, for passive or acrtive sockets) calls `YourCallbackModule:handle_packet(Pkt, State, Metadata)`.  
+`Pkt` is received packet and State is your last specified state in return of other callbacks or atom 'undefined'.  
+If you specified some options in previous called callbacks and you don't want to change their values in other callback calls, don't re-specify them, because their value is kept for next calls.
