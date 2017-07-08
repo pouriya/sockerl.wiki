@@ -14,6 +14,7 @@ Sockerl passes this argument to `YourModule:listen_init/2` as first argument. Se
 >`{'ok', State}`  
 >`{'stop', Reason}`  
 >`'ignore'`  
+
 `State` is your own data which you want to use, change, increase, decrease, etc in the future.  
 For execute other callbacks, Sockerl will give them Your `State`.  
 If `listen_init/2` returns `{'stop', Reason}`, entire server will crash with reason `Reason`.  
@@ -40,6 +41,7 @@ Return value of `connector_init/2` can be one of
 >`'close'`  
 >`{'close', CallbackRetOpts}`  
 >`'ignore'`  
+
 `CallbackRetOpts` is:  
 ```erlang
 -type return_options() :: [] | [return_option()].
