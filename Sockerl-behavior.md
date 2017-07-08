@@ -49,35 +49,44 @@ ignore
 `CallbackRetOpts` is:  
 ```erlang
 -type return_options() :: [] | [return_option()].
--type return_option() :: {packet, Pkt :: any()} % When connection process gets this from your
-                       % callback function, Sends packet through socket.
-                       % Type of Pkt depends on transporter module, for sockerl_tcp_transporter
-                       % and sockerl_ssl_transporter it's string() or binary().
+-type return_option() :: {packet, Pkt :: any()} % When connection process gets 
+                       % this from your callback function, Sends packet through
+                       % socket. Type of Pkt depends on transporter module, for
+                       % sockerl_tcp_transporter and sockerl_ssl_transporter it 
+                       % is string() or binary().
 
-                       | {state, State :: any()} % This is your state data, if in connector_init
-                       % you don't return it, your state will be atom 'undefined'.
+                       | {state, State :: any()} % This is your state data, if 
+                       % in connector_init you don't return it, your state will
+                       % be atom 'undefined'.
  
-                       | {timeout, timeout()} % When connection process gets this from your
-                       % callback function, Waits specified mili-seconds for Erlang message, if
-                       % did not receive any message, process will call function timeout/2.
+                       | {timeout, timeout()} % When connection process gets this
+                       % from your callback function, Waits specified milliseconds
+                       % for Erlang message, if did not receive any message, 
+                       % process will call function timeout/2.
                        % Default is 'infinity'.
 
-                       | {srtimeout, timeout} % When connection process gets this from your
-                       % callback function, Waits specified mili-seconds for receiving packet from
-                       % socket, if did not receive any packet, process will call function srtimeout/2.
+                       | {srtimeout, timeout} % When connection process gets this
+                       % from your callback function, Waits specified milliseconds
+                       % for receiving packet from socket, if did not receive any 
+                       % packet, process will call function srtimeout/2.
                        % Default is 'infinity'.
 
-                       | {reply, From :: {ref(), pid()}, Msg :: any()} % When connection process gets
-                       % this from your callback function, Sends Msg to given pid with given reference.
+                       | {reply, From :: {ref(), pid()}, Msg :: any()} % When 
+                       % connection process gets this from your callback function,                
+                       % Sends Msg to given pid with given reference.
                        % This is useful in return of handle_call/4 callback function.
 
-                       | {length, N :: sockerl_types:length()} % Connection process will receive N bytes from 
-                       % passive socket in next socket receiving.
-                       % Default is 0 which means: read all available data from socket buffer.
-                       % Negative integer means: don't receive from socket.
+                       | {length, N :: sockerl_types:length()} % Connection process
+                       % will receive N bytes from passive socket in next socket 
+                       % receiving. Default is 0 which means: read all available 
+                       % data from socket buffer. Negative integer means: don't 
+                       % receive from socket.
 
                        | {setopts, Opts :: list()} % Sets options Opts to socket.
-                       | {transporter, module()} % Changes transporter module dynamically
+
+                       | {transporter, module()} % Changes transporter module 
+                       % dynamically
+
                        | {socket, Sock :: any()}. % Changes socket dynamically
 ```
 If returns `close` or `{close, CallbackRetOpts}`, process will close socket and crash with reason `normal`.
