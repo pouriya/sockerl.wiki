@@ -106,12 +106,13 @@ When connection process receives packet from socket (in server implementation or
 `Pkt` is received packet and State is your last specified state in return of other callbacks or atom 'undefined'.  
 If you specified some options in previous called callbacks and you don't want to change their values in other callback calls, don't re-specify them, because their value is kept for next calls.  
 Return value can be one of  
-`'ok'`  
-`{'ok', CallbackRetOpts}`  
-`{'stop', Reason}`  
-`{'stop', Reason, CallbackRetOpts}`  
-`'close'`  
-`{'close', CallbackRetOpts}`  
+>`'ok'`  
+>`{'ok', CallbackRetOpts}`  
+>`{'stop', Reason}`  
+>`{'stop', Reason, CallbackRetOpts}`  
+>`'close'`  
+>`{'close', CallbackRetOpts}`  
+
 For example in blow code i will send received packet back to the connection and increase last timeout if last timeout is in mili-seconds:  
 ```erlang
 handle_packet(Pkt, _State, #sockerl_metadata{timeout = infinity}) ->
@@ -127,12 +128,13 @@ handle_packet(Pkt, _State ,#sockerl_metadata{timeout = T}) ->
 #### handle_disconnect/2
 When socket connection closed by other side, connection process will call `YourCallbackModule:handle_disconnect(State, Metadata)`.  
 Return value can be one of  
-`'ok'`  
-`{'ok', CallbackRetOpts}`  
-`{'stop', Reason}`  
-`{'stop', Reason, CallbackRetOpts}`  
-`'close'`  
-`{'close', CallbackRetOpts}`  
+>`'ok'`  
+>`{'ok', CallbackRetOpts}`  
+>`{'stop', Reason}`  
+>`{'stop', Reason, CallbackRetOpts}`  
+>`'close'`  
+>`{'close', CallbackRetOpts}`  
+  
 
 
 
@@ -141,12 +143,13 @@ Return value can be one of
 #### handle_call/4
 When connection process receives call request (request which made from `gen_server:call/2-3` or `gen:call/3-4`), Calls `YourCallbackModule:handle_call(Request, From, State, Metadata)`.  
 Return value can be one of  
-`'ok'`  
-`{'ok', CallbackRetOpts}`  
-`{'stop', Reason}`  
-`{'stop', Reason, CallbackRetOpts}`  
-`'close'`  
-`{'close', CallbackRetOpts}`  
+>`'ok'`  
+>`{'ok', CallbackRetOpts}`  
+>`{'stop', Reason}`  
+>`{'stop', Reason, CallbackRetOpts}`  
+>`'close'`  
+>`{'close', CallbackRetOpts}`  
+ 
 
 
 
@@ -155,12 +158,13 @@ Return value can be one of
 #### handle_cast/3
 When connection process receives a cast message (message which made from `gen_server:cast/2`), Calls `YourCallbackModule:handle_cast(Msg, State, Metadata)`.  
 Return value can be one of  
-`'ok'`  
-`{'ok', CallbackRetOpts}`  
-`{'stop', Reason}`  
-`{'stop', Reason, CallbackRetOpts}`  
-`'close'`  
-`{'close', CallbackRetOpts}`  
+>`'ok'`  
+>`{'ok', CallbackRetOpts}`  
+>`{'stop', Reason}`  
+>`{'stop', Reason, CallbackRetOpts}`  
+>`'close'`  
+>`{'close', CallbackRetOpts}`  
+ 
 
 
 
@@ -169,12 +173,13 @@ Return value can be one of
 #### handle_event/3
 When connection process receives an event (message in form of `{'$gen_event', Event}`), Calls `YourCallbackModule:handle_event(Event, State, Metadata)`.  
 Return value can be one of  
-`'ok'`  
-`{'ok', CallbackRetOpts}`  
-`{'stop', Reason}`  
-`{'stop', Reason, CallbackRetOpts}`  
-`'close'`  
-`{'close', CallbackRetOpts}`  
+>`'ok'`  
+>`{'ok', CallbackRetOpts}`  
+>`{'stop', Reason}`  
+>`{'stop', Reason, CallbackRetOpts}`  
+>`'close'`  
+>`{'close', CallbackRetOpts}`  
+ 
 
 
 
@@ -183,12 +188,13 @@ Return value can be one of
 #### handle_info/3
 When connection process receives a message which is not a call request, cast message or event, Calls `YourCallbackModule:handle_info(Msg, State, Metadata)`.  
 Return value can be one of  
-`'ok'`  
-`{'ok', CallbackRetOpts}`  
-`{'stop', Reason}`  
-`{'stop', Reason, CallbackRetOpts}`  
-`'close'`  
-`{'close', CallbackRetOpts}`  
+>`'ok'`  
+>`{'ok', CallbackRetOpts}`  
+>`{'stop', Reason}`  
+>`{'stop', Reason, CallbackRetOpts}`  
+>`'close'`  
+>`{'close', CallbackRetOpts}`  
+ 
 
 
 
@@ -197,12 +203,13 @@ Return value can be one of
 #### timeout/2
 When you specified `{'timeout', N :: timeout()}` in `CallbackRetOpts`, connection process waits N mili-seconds for receiving any Erlang message, if did not receive any message, Process calls `YourCallbackModule:timeout(State, Metadata)`.  
 Return value can be one of  
-`'ok'`  
-`{'ok', CallbackRetOpts}`  
-`{'stop', Reason}`  
-`{'stop', Reason, CallbackRetOpts}`  
-`'close'`  
-`{'close', CallbackRetOpts}`  
+>`'ok'`  
+>`{'ok', CallbackRetOpts}`  
+>`{'stop', Reason}`  
+>`{'stop', Reason, CallbackRetOpts}`  
+>`'close'`  
+>`{'close', CallbackRetOpts}`  
+  
 
 
 
@@ -211,12 +218,13 @@ Return value can be one of
 #### srtimeout/2
 When you specified `{'srtimeout', N :: timeout()}` in `CallbackRetOpts`, connection process waits N mili-seconds for receiving any packet from passive socket, if did not receive any packet, Process calls `YourCallbackModule:srtimeout(State, Metadata)`.  
 Return value can be one of  
-`'ok'`  
-`{'ok', CallbackRetOpts}`  
-`{'stop', Reason}`  
-`{'stop', Reason, CallbackRetOpts}`  
-`'close'`  
-`{'close', CallbackRetOpts}`  
+>`'ok'`  
+>`{'ok', CallbackRetOpts}`  
+>`{'stop', Reason}`  
+>`{'stop', Reason, CallbackRetOpts}`  
+>`'close'`  
+>`{'close', CallbackRetOpts}`  
+ 
 
 
 
