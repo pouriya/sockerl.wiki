@@ -9,7 +9,7 @@ Sockerl calls functions of your callback module in different states for differen
 #### listen_init/2
 A server can be started with one of `sockerl:start_link_server/3-4-5` functions. One of mandatory arguments is `InitArgument` which can be any Erlang term.  
 Sockerl passes this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
-`listen_init` should return one of  
+`listen_init` should return one of:  
 ```erlang
 ok  
 {ok, State}  
@@ -35,7 +35,8 @@ Pool supervisor gives this socket to new process for controlling its different b
 New process before doing anything calls `connector_init/2` once.  
 It passes returned `State` of `listen_init/2` as first argument. If `listen_init/2` returns just 'ok', It passes `InitArg` instead. Second argument is `Metadata`. I will explain Metadata.  
 In Client side (can be started using `sockerl:start_link_connector_pool/4-5-6` or `sockerl:start_link_connector/4-5-6`) first argument always is your `InitArg`.  
-Return value of `connector_init/2` can be one of  
+Return value of `connector_init/2` can be one of:  
+```erlang
 ok  
 {ok, CallbackRetOpts}  
 {'stop, Reason}  
