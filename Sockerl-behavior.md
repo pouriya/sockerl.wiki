@@ -9,7 +9,7 @@ Sockerl calls functions of your callback module in different states for differen
 #### listen_init/2
 A server can be started with one of `sockerl:start_link_server/3-4-5` functions. One of mandatory arguments is `InitArgument` which can be any Erlang term.  
 Sockerl passes this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
->`listen_init` should return one of  
+`listen_init` should return one of  
 >`'ok'`  
 >`{'ok', State}`  
 >`{'stop', Reason}`  
