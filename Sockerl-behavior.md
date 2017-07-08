@@ -1,22 +1,23 @@
- In Erlang, a behavior is a design pattern implemented in a module/library. It provides functionality in a fashion similar to inheritance in object-oriented programming. A number of callback functions must be defined for each behavior to work in a module called callback-module.  
-When you want to start a server or client, you should specify your module which has some callbacks for Sockerl application.  
-Sockerl will call functions of your module in different states for different things. For example in server or client implementation, when connection process receives a packet from socket, calls `YourModule:handle_packet` with some arguments and assumes that your function will return some valid values which it can understands.  
+> In Erlang, a behavior is a design pattern implemented in a module/library. It provides functionality in a >fashion similar to inheritance in object-oriented programming. A number of callback functions must be defined >for each behavior to work in a module called callback-module.  
+>When you want to start a server or client, you should specify your module which has some callbacks for Sockerl >application.  
+
+Sockerl calls functions of your callback module in different states for different things. For example in server or client implementation, when connection process receives a packet from socket, calls `YourModule:handle_packet` with some arguments and assumes that your function will return some valid values that it can understands.  
  **sockerl** behavior has some optional and some mandatory callbacks which you may want to define in your callback module.
 
 
 
 #### listen_init/2
-A server can be started with one of `sockerl:start_link_server/3-4-5` functions. One of mandatory arguments is `InitArgument` which can be any Erlang term you want.  
-Sockerl server will pass this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
-`listen_init` should return one of  
-`'ok'`  
-`{'ok', State}`  
-`{'stop', Reason}`  
-`'ignore'`  
-`State` is your own data which you want to use or change or increase or decrease, etc in future.  
-For executing other callbacks, Sockerl will give them `State`.  
-If it returns `{'stop', Reason}`, entire server will crash with reason `Reason`.  
-This callback is mandatory for server implementation.  
+A server can be started with one of `sockerl:start_link_server/3-4-5` functions. One of mandatory arguments is `InitArgument` which can be any Erlang term.  
+Sockerl passes this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
+>`listen_init` should return one of  
+>`'ok'`  
+>`{'ok', State}`  
+>`{'stop', Reason}`  
+>`'ignore'`  
+`State` is your own data which you want to use, change, increase, decrease, etc in the future.  
+For execute other callbacks, Sockerl will give them Your `State`.  
+If `listen_init/2` returns `{'stop', Reason}`, entire server will crash with reason `Reason`.  
+This callback is mandatory only for server implementation.  
 
 
 
@@ -27,17 +28,18 @@ In server side when a server-acceptor accepts new connection, gives connected so
 
 ![sockerl_server.png](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/priv/architectures/server.png)
 
-Pool supervisor gives this socket to new process for controlling its different behaviors, (handling calls, cast, received packets, etc) so every connected socket has its own process. New process before doing anything calls `connector_init/2` once.  
-It passes returned `State` of `listen_init/2` as first argument. If `listen_init/2` returns just 'ok', It passes `InitArg` instead. Second argument is `Metadata` that i will explain it blow.  
-In Client side (When you implemented client) first argument always is your `InitArg`.  
+Pool supervisor gives this socket to new process for controlling its different behaviors, (handling calls, cast, received packets, etc) so every connected socket has its own process.  
+New process before doing anything calls `connector_init/2` once.  
+It passes returned `State` of `listen_init/2` as first argument. If `listen_init/2` returns just 'ok', It passes `InitArg` instead. Second argument is `Metadata`. I will explain Metadata.  
+In Client side (can be started using `sockerl:start_link_connector_pool/4-5-6` or `sockerl:start_link_connector/4-5-6`) first argument always is your `InitArg`.  
 Return value of `connector_init/2` can be one of  
-`'ok'`  
-`{'ok', CallbackRetOpts}`  
-`{'stop', Reason}`  
-`{'stop', Reason, CallbackRetOpts}`  
-`'close'`  
-`{'close', CallbackRetOpts}`  
-`'ignore'`  
+>`'ok'`  
+>`{'ok', CallbackRetOpts}`  
+>`{'stop', Reason}`  
+>`{'stop', Reason, CallbackRetOpts}`  
+>`'close'`  
+>`{'close', CallbackRetOpts}`  
+>`'ignore'`  
 `CallbackRetOpts` is:  
 ```erlang
 -type return_options() :: [] | [return_option()].
@@ -71,6 +73,8 @@ Return value of `connector_init/2` can be one of
                        | {transporter, module()} % Changes transporter module dynamically
                        | {socket, Sock :: any()}. % Changes socket dynamically
 ```
+If returns `'close'` or `{'close', CallbackRetOpts}`, process will close socket and crash with reason `'normal'`.
+
 Metadata is an Erlang record containing useful values.  
 ```erlang
 #sockerl_metadata{socket         % Socket connection.
