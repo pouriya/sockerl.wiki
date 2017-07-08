@@ -94,15 +94,22 @@ If returns `close` or `{close, CallbackRetOpts}`, process will close socket and 
 Metadata is an Erlang record containing useful values.  
 ```erlang
 #sockerl_metadata{socket         % Socket connection.
+
                  ,timeout        % last defined timeout, default is 'infinity'.
+
                  ,length         % how much byte passive socket should read from socket.
+
                  ,srtimeout      % passive socket receive timeout.
+
                  ,transporter    % transporter module, 'sockerl_tcp_transporter' for TCP 
                                  % and 'sockerl_ssl_transporter' for SSL.
+
                  ,options        % your start options.
+
                  ,last_message   % in connector_init/2 it's 'undefined' because process 
                                  % did not receive any Erlang message, but in other 
                                  % callbacks is the last message that process receives.
+
                  ,last_callback} % in connector_init/2 it's 'undefined' because process 
                                  % did not call other callbacks, but after this it will
                                  % be 'connector_init' and after that it's last callback
