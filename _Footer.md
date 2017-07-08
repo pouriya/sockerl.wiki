@@ -1,4 +1,7 @@
-1. Home
-2. Build
-3. **Sockerl** behavior
-4. Options
+1. [**Home**](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki)
+2. [**Build**](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki/Build)
+3. [**Sockerl** behavior](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki/Sockerl-behaviour)
+4. [**Non-blocking server** example]()
+5. [**Blocking server** example]()
+6. [**Client** example]()
+7. [**Connection pool** example]()
