@@ -67,9 +67,10 @@ Return value of `connector_init/2` can be one of
                        % this from your callback function, Sends Msg to given pid with given reference.
                        % This is useful in return of handle_call/4 callback function.
 
-                       | {length, N :: non_neg_integer()} % Connection process will receive N bytes from 
+                       | {length, N :: sockerl_types:length()} % Connection process will receive N bytes from 
                        % passive socket in next socket receiving.
                        % Default is 0 which means: read all available data from socket buffer.
+                       % Negative integer means: don't receive from socket.
 
                        | {setopts, Opts :: list()} % Sets options Opts to socket.
                        | {transporter, module()} % Changes transporter module dynamically
@@ -113,7 +114,7 @@ Return value can be one of
 >`'close'`  
 >`{'close', CallbackRetOpts}`  
 
-For example in blow code i will send received packet back to the connection and increase last timeout if last timeout is in mili-seconds:  
+For example in blow code i will send received packet back to the connection and increase last timeout if last timeout is in milliseconds:  
 ```erlang
 handle_packet(Pkt, _State, #sockerl_metadata{timeout = infinity}) ->
     {ok, [{packet, Pkt}]};
@@ -201,7 +202,7 @@ Return value can be one of
 
 
 #### timeout/2
-When you specified `{'timeout', N :: timeout()}` in `CallbackRetOpts`, connection process waits N mili-seconds for receiving any Erlang message, if did not receive any message, Process calls `YourCallbackModule:timeout(State, Metadata)`.  
+When you specified `{'timeout', N :: timeout()}` in `CallbackRetOpts`, connection process waits N milliseconds for receiving any Erlang message, if did not receive any message, Process calls `YourCallbackModule:timeout(State, Metadata)`.  
 Return value can be one of  
 >`'ok'`  
 >`{'ok', CallbackRetOpts}`  
@@ -216,7 +217,7 @@ Return value can be one of
 
 
 #### srtimeout/2
-When you specified `{'srtimeout', N :: timeout()}` in `CallbackRetOpts`, connection process waits N mili-seconds for receiving any packet from passive socket, if did not receive any packet, Process calls `YourCallbackModule:srtimeout(State, Metadata)`.  
+When you specified `{'srtimeout', N :: timeout()}` in `CallbackRetOpts`, connection process waits N milliseconds for receiving any packet from passive socket, if did not receive any packet, Process calls `YourCallbackModule:srtimeout(State, Metadata)`.  
 Return value can be one of  
 >`'ok'`  
 >`{'ok', CallbackRetOpts}`  
@@ -231,7 +232,7 @@ Return value can be one of
 
 
 #### terminate/3
-When connection process terminated (for any reason, for example disconnecting, `'badmactch`' error in your code, etc), Process calls `YourCallbackModule:terminate(TerminateReason, State, Metadata)`.
+When connection process terminated (for any reason, for example disconnecting, `'badmatch`' error in your code, etc), Process calls `YourCallbackModule:terminate(TerminateReason, State, Metadata)`.
 Return value can be anything.  
 
 
