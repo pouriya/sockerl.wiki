@@ -11,10 +11,10 @@ A server can be started with one of `sockerl:start_link_server/3-4-5` functions.
 Sockerl passes this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
 `listen_init` should return one of  
 ```erlang
-'ok'  
-{'ok', State}  
-{'stop', Reason}  
-'ignore'
+ok  
+{ok, State}  
+{stop, Reason}  
+ignore
 ```  
 
 `State` is your own data which you want to use, change, increase, decrease, etc in the future.  
@@ -36,13 +36,13 @@ New process before doing anything calls `connector_init/2` once.
 It passes returned `State` of `listen_init/2` as first argument. If `listen_init/2` returns just 'ok', It passes `InitArg` instead. Second argument is `Metadata`. I will explain Metadata.  
 In Client side (can be started using `sockerl:start_link_connector_pool/4-5-6` or `sockerl:start_link_connector/4-5-6`) first argument always is your `InitArg`.  
 Return value of `connector_init/2` can be one of  
->`'ok'`  
->`{'ok', CallbackRetOpts}`  
->`{'stop', Reason}`  
->`{'stop', Reason, CallbackRetOpts}`  
->`'close'`  
->`{'close', CallbackRetOpts}`  
->`'ignore'`  
+ok  
+{ok, CallbackRetOpts}  
+{'stop, Reason}  
+{'stop, Reason, CallbackRetOpts}  close 
+{close, CallbackRetOpts}  
+ignore  
+```
 
 `CallbackRetOpts` is:  
 ```erlang
