@@ -39,8 +39,9 @@ Return value of `connector_init/2` can be one of:
 ```erlang
 ok  
 {ok, CallbackRetOpts}  
-{'stop, Reason}  
-{'stop, Reason, CallbackRetOpts}  close 
+{stop, Reason}  
+{stop, Reason, CallbackRetOpts}  
+close 
 {close, CallbackRetOpts}  
 ignore  
 ```
@@ -79,7 +80,7 @@ ignore
                        | {transporter, module()} % Changes transporter module dynamically
                        | {socket, Sock :: any()}. % Changes socket dynamically
 ```
-If returns `'close'` or `{'close', CallbackRetOpts}`, process will close socket and crash with reason `'normal'`.
+If returns `close` or `{close, CallbackRetOpts}`, process will close socket and crash with reason `normal`.
 
 Metadata is an Erlang record containing useful values.  
 ```erlang
@@ -110,12 +111,14 @@ When connection process receives packet from socket (in server implementation or
 `Pkt` is received packet and State is your last specified state in return of other callbacks or atom 'undefined'.  
 If you specified some options in previous called callbacks and you don't want to change their values in other callback calls, don't re-specify them, because their value is kept for next calls.  
 Return value can be one of  
->`'ok'`  
->`{'ok', CallbackRetOpts}`  
->`{'stop', Reason}`  
->`{'stop', Reason, CallbackRetOpts}`  
->`'close'`  
->`{'close', CallbackRetOpts}`  
+```erlang
+ok  
+{ok, CallbackRetOpts}  
+{stop, Reason}  
+{stop, Reason, CallbackRetOpts}  
+close  
+{close, CallbackRetOpts}  
+```
 
 For example in blow code i will send received packet back to the connection and increase last timeout if last timeout is in milliseconds:  
 ```erlang
