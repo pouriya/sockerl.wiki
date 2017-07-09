@@ -95,7 +95,7 @@ Eshell V8.3  (abort with ^G)
 
 
 Start `echo_server` in other terminal:
-
+```erlang
 Erlang/OTP 19 [erts-8.3] [source-d5c06c6] [64-bit] [smp:8:8] [async-threads:0] [hipe] [kernel-poll:false]
 
 Eshell V8.3  (abort with ^G)
@@ -105,7 +105,7 @@ Eshell V8.3  (abort with ^G)
 
 
 Reconnect the client:
-
+```erlang
 2> check_echo_server:start_link(8080, 1).
 {ok,<0.278.0>}
 *DBG* Sockerl connector "<0.278.0>" sent packet <<"1499083529">>
