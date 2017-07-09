@@ -30,3 +30,9 @@ Put this in deps in `mix.exs`:
 ```erlang
 {:sockerl, "~> 17.7.3"}
 ```
+
+
+#### erlang.mk
+```sh
+dep_sockerl = hex 17.7.3
+```
