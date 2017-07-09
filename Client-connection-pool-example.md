@@ -65,7 +65,7 @@ binary_timestamp() ->
     erlang:integer_to_binary(((Me * 1000000) + S) * 1000000 + Mi).
 ```
 
-Run [**echo_server**](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki/Blocking-server-example),  then compile this and run in shell:  
+Run [**echo_server**](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki/Non-blocking-server-example),  then compile this and run in shell:  
 ```erlang
 Erlang/OTP 19 [erts-8.3] [source-d5c06c6] [64-bit] [smp:8:8] [async-threads:0] [hipe] [kernel-poll:false]
 
