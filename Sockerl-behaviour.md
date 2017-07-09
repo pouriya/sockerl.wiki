@@ -29,7 +29,7 @@ This callback is mandatory only for server implementation.
 Every server or client implementation must define this function.  
 In server side when a server-acceptor accepts new connection, gives connected socket to its pool supervisor for starting:
 
-![sockerl_server.png](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/priv/architectures/server.png)
+![sockerl_server.png](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/priv/architectures/sockerl_server_architect.png)
 
 Pool supervisor gives this socket to new process for controlling its different behaviors, (handling calls, cast, received packets, etc) so every connected socket has its own process.  
 New process before doing anything calls `connector_init/2` once.  
