@@ -65,9 +65,9 @@ One of mandatory arguments is `InitArgument` which can be any Erlang term. You w
 %% ---------------------------------------------------------------------
 %% Only for client connection-pool implementation:
 
-%% Number of connectors:
+%% Number of connectors per address:
 %% Default is 1.
-{connector_count_per_address, non_neg_integer()}
+{connector_per_address, non_neg_integer()}
 
 %% ---------------------------------------------------------------------
 %% For server, client connection-pool and stand-alone client connection:
