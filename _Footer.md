@@ -4,5 +4,5 @@
 4. [**Sockerl** behavior](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki/Sockerl-behaviour)
 5. [**Non-blocking server** example](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki/Non-blocking-server-example)
 6. [**Blocking server** example](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki/Blocking-server-example)
-7. [Stand-alone **Client** connection example](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki/Stand-alone-Client-connection_example)
+7. [Stand-alone **Client** connection example](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki/Stand-alone-Client-connection-example)
 8. [**Client connection pool** example](https://github.com/Pouriya-Jahanbakhsh/sockerl/wiki/Client-connection-pool-example)
