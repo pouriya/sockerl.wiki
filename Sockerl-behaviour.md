@@ -1,5 +1,5 @@
-> In Erlang, a behavior is a design pattern implemented in a module/library. It provides functionality in a >fashion similar to inheritance in object-oriented programming. A number of callback functions must be defined >for each behavior to work in a module called callback-module.  
->When you want to start a server or client, you should specify your module which has some callbacks for Sockerl >application.  
+> In Erlang, a behavior is a design pattern implemented in a module/library. It provides functionality in a > > > fashion similar to inheritance in object-oriented programming. A number of callback functions must be defined > for each behavior to work in a module called callback-module.  
+> When you want to start a server or client, you should specify your module which has some callbacks for Sockerl > application.  
 
 Sockerl calls functions of your callback module in different states for different things. For example in server or client implementation, when connection process receives a packet from socket, calls `YourModule:handle_packet` with some arguments and assumes that your function will return some valid values that it can understands.  
  **sockerl** behavior has some optional and some mandatory callbacks which you may want to define in your callback module.
