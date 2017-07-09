@@ -50,28 +50,7 @@ listen_init(null, _ListenSock) ->
 
 
 
-%% In passive mode: 
-%% When process is waiting for socket packet, it can't receive Erlang messages.
-%% When process is waiting for Erlang message, it can't receive socket packets.
-%% So i need to define timeout for Erlang receive and socket receive.
-%% Use {'timeout', timeout()} for Erlang receive, after timeout if
-%%  process did not get message, callback 'timeout/2' will be called.
-%% Use {'srtimeout', timeout()} (SRTimeout: Socket Receive Timeout) for
-%%  socket receive, after timeout if process did not get packet,
-%%  callback 'srtimeout/2' will be called.
-%% In passive mode if you want to read for example 4 bytes from socket,
-%%  you can define {'length', positive_integer()} in return of every
-%%  callback.
-%% If you want to use your previous length, timeout or srtimeout value
-%%  for increasing or decrasing, etc, dont put it in your state,
-%%  Metadata has them.
-%% #sockerl_metadata{socket = Sock
-%%                  ,timeout = Timeout
-%%                  ,srtimeout = SRTimeout
-%%                  ,length = Len
-%%                  ,transporter = TrMod
-%%                  ,options = Opts}
-%% Just use sockerl_metadata API..
+%% SMD: #sockerl_metadata{} is and Erlang record containing useful things.
 connector_init(null2, _SMD) ->
     {ok, [{state, 0}]}.
 
