@@ -5,11 +5,94 @@ fashion similar to inheritance in object-oriented programming. A number of callb
 Sockerl calls functions of your callback module in different states for different things. For example in server or client implementation, when connection process receives a packet from socket, calls `YourModule:handle_packet` with some arguments and assumes that your function will return some valid values that it can understands.  
  **sockerl** behavior has some optional and some mandatory callbacks which you may want to define in your callback module.
 
+#### Starting
+###### Server
+Sockerl Server, client connection pool, client can be started using:
+```erlang
+%% Server:
+sockerl:start_link_server(CallbackModule, InitArgument, Port)
+sockerl:start_link_server(Name, Mod, InitArgument, Port)
+sockerl:start_link_server(Mod, InitArgument, Port, StartOpts)
+sockerl:start_link_server(Name, Mod, InitArgument, Port, StartOpts)
+
+%% Client connection pool:
+sockerl:start_link_connector_pool(CallbackModule, InitArgument, Addrs)
+sockerl:start_link_connector_pool(Name, CallbackModule, InitArgument, Addrs)
+sockerl:start_link_connector_pool(CallbackModule, InitArgument, Addrs, StartOpts)
+sockerl:start_link_connector_pool(Name, CallbackModule, InitArgument, Addrs, StartOpts)
 
 
-#### listen_init/2
-A server can be started with one of `sockerl:start_link_server/3-4-5` functions. One of mandatory arguments is `InitArgument` which can be any Erlang term.  
-Sockerl passes this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
+%% Stand-alone client
+sockerl:start_link_connector(CallbackModule, InitArgument, Host, Port)
+sockerl:start_link_connector(Name, CallbackModule, InitArgument, Host, Port)
+sockerl:start_link_connector(CallbackModule, InitArgument, Host, Port, Opts)
+sockerl:start_link_connector(Name, CallbackModule, InitArgument, Host, Port, Opts)
+```
+`CallbackModule` is your callback-module that you defined Sockerl callback-functions in it.  
+One of mandatory arguments is `InitArgument` which can be any Erlang term. You will see its usage.  
+`Name` is register name for Server, Client connection pool or stand-alone client connection.  
+`Port` in server implementation is port which server wants to listen on.  
+`Addrs` is a list of `{Host, Port}` that client connection pool makes one or some connection to them.  
+`StartOpts` is:
+```erlang
+%% ---------------------------------------------------------------------
+%% Only for server implementation:
+
+%% Number of connection acceptors.
+%% Default is 1.
+{acceptor_count, non_neg_integer()}
+
+%% If you don't want to start accepting connections after binding socket,
+%%  you can set this to 'sleep' and call sockerl:wakeup_acceptors/1 for
+%%  start accepting.
+%% Default is 'accept'
+{acceptor_mode, 'accept' | 'sleep'}
+
+%% Acceptor Debug. Can be standard Erlang/OTP 'sys' debug options.
+%% Default is [].
+{acceptor_debug, [sys:dbg_opt()]}
+
+%% ---------------------------------------------------------------------
+%% Only for server and client connection-pool implementation:
+
+%% Plan for connection child-spec.
+%% Default is [fun sockerl_utils:default_connection_plan_fun/2].
+{connector_childspec_plan, list()}
+
+%% Count of running child-spec plan
+%% Default is 1.
+{connector_childspec_count, non_neg_integer()}
+
+%% ---------------------------------------------------------------------
+%% Only for client connection-pool implementation:
+
+%% Number of connectors:
+%% Default is 1.
+{connector_count_per_address, non_neg_integer()}
+
+%% ---------------------------------------------------------------------
+%% For server, client connection-pool and stand-alone client connection:
+
+%% Transporter is a module for interacting with socket.
+%% Sockerl comes with 'sockerl_tcp_transporter' and 
+%%  'sockerl_ssl_transporter' but you can write your own module by 
+%%  implementing 'sockerl_transporter' behaviour.
+%% Default is 'sockerl_tcp_transporter'.
+{transporter, module()}
+
+%% Connector debug. Can be standard Erlang/OTP 'sys' debug options.
+%% Default is [].
+{connector_debug, [sys:dbg_opt()]}
+
+%% You can specify other options, for example if your transporter module 
+%%  needs its options.
+%% Sockerl transporters options:
+{socket_options, list()}
+%% You can use all 'ssl' and 'gen_tcp' options except {'active', 'once'}
+```
+## Callback functions
+#### listen_init/2 
+when servers binds its listen socket to given port, Sockerl passes this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
 `listen_init` should return one of:  
 ```erlang
 ok  
