@@ -9,7 +9,9 @@
 
 * SSL is supported too (you can define your own `sockerl_transporter` behavior for any protocol like SSL).  
 
-* Connects to multiple addresses and has multiple connections to every address in client pools.  
+* Connects to multiple addresses and has multiple connections to every address in client pools. 
+
+* Add new Client(s) to existing pool. 
 
 * Clean and human-understandable error outputs.  
 
