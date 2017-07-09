@@ -6,7 +6,7 @@ Sockerl calls functions of your callback module in different states for differen
  **sockerl** behavior has some optional and some mandatory callbacks which you may want to define in your callback module.
 
 #### Starting
-Sockerl Server, client connection pool, client can be started using:
+Sockerl Server, client connection pool and stand-alone client can be started using:
 ```erlang
 %% Server:
 sockerl:start_link_server(CallbackModule, InitArgument, Port)
@@ -91,7 +91,7 @@ One of mandatory arguments is `InitArgument` which can be any Erlang term. You w
 ```
 ## Callback functions
 #### listen_init/2 
-when servers binds its listen socket to given port, Sockerl passes this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
+When servers binds its listen socket to given port, Sockerl passes this argument to `YourModule:listen_init/2` as first argument. Second argument is listen socket for the server.  
 `listen_init` should return one of:  
 ```erlang
 ok  
@@ -163,7 +163,7 @@ ignore
                        % will receive N bytes from passive socket in next socket 
                        % receiving. Default is 0 which means: read all available 
                        % data from socket buffer. Negative integer means: don't 
-                       % receive from socket.
+                       % receive from socket.  
 
                        | {setopts, Opts :: list()} % Sets options Opts to socket.
 
@@ -222,7 +222,7 @@ close
 For example in blow code i will send received packet back to the connection and increase last timeout if last timeout is in milliseconds:  
 ```erlang
 handle_packet(Pkt, _State, #sockerl_metadata{timeout = infinity}) ->
-    {ok, [{packet, Pkt}]};
+    ok;
 handle_packet(Pkt, _State ,#sockerl_metadata{timeout = T}) ->
     {ok, [{packet, Pkt}, {timeout, T+1}]}.
 ```
@@ -232,7 +232,7 @@ handle_packet(Pkt, _State ,#sockerl_metadata{timeout = T}) ->
 
 
 #### handle_disconnect/2
-When socket connection closed by other side, connection process will call `YourCallbackModule:handle_disconnect(State, Metadata)`.  
+When socket connection closes by other side, connection process will call `YourCallbackModule:handle_disconnect(State, Metadata)`.  
 Return value can be one of:  
 ```erlang
 ok  
