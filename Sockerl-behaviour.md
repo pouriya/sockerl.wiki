@@ -6,7 +6,6 @@ Sockerl calls functions of your callback module in different states for differen
  **sockerl** behavior has some optional and some mandatory callbacks which you may want to define in your callback module.
 
 #### Starting
-###### Server
 Sockerl Server, client connection pool, client can be started using:
 ```erlang
 %% Server:
