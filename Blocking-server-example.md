@@ -75,11 +75,9 @@ listen_init(null, _LSock) ->
 %%  socket receive, after timeout if process did not get packet,
 %%  callback-function 'srtimeout/2' will be called.
 %% In passive mode if you want to read for example 4 bytes from socket,
-%%  you can specify {'length', 4} in return of every
-%%  callback.
+%%  you can specify {'length', 4} in return of every callback.
 %% If you want to use your previous length, timeout or srtimeout value
-%%  for increasing or decrasing, etc, dont put it in your state,
-%%  Metadata has them.
+%%  for increasing or decrasing, etc, dont put it in your state, Metadata has them.
 %% #sockerl_metadata{socket = Sock
 %%                  ,timeout = Timeout
 %%                  ,srtimeout = SRTimeout
