@@ -70,12 +70,12 @@ listen_init(null, _LSock) ->
 %% When process is waiting for Erlang message, it can't receive socket packets.
 %% So i need to define timeout for Erlang receive and socket receive.
 %% Use {'timeout', timeout()} for Erlang receive, after timeout if
-%%  process did not get message, callback 'timeout/2' will be called.
+%%  process did not get message, callback-function 'timeout/2' will be called.
 %% Use {'srtimeout', timeout()} (SRTimeout: Socket Receive Timeout) for
 %%  socket receive, after timeout if process did not get packet,
-%%  callback 'srtimeout/2' will be called.
+%%  callback-function 'srtimeout/2' will be called.
 %% In passive mode if you want to read for example 4 bytes from socket,
-%%  you can define {'length', positive_integer()} in return of every
+%%  you can specify {'length', positive_integer()} in return of every
 %%  callback.
 %% If you want to use your previous length, timeout or srtimeout value
 %%  for increasing or decrasing, etc, dont put it in your state,
