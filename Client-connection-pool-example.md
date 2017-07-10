@@ -199,7 +199,7 @@ Eshell V8.3  (abort with ^G)
 *DBG* Sockerl connector "<0.147.0>" got packet "1499630870540105"
 ok
 
-%% Check cout of connections:
+%% See count of connections:
 3> length(sockerl:get_pool_connections(connection_pool)).
 20
 
@@ -209,7 +209,7 @@ ok
 *DBG* Sockerl connector "<0.157.0>" got packet "1499630892516829"
 {ok,<0.157.0>}
 
-%% Check cout of connections again:
+%% See cout of connections again:
 3> length(sockerl:get_pool_connections(connection_pool)).
 21
 ```
