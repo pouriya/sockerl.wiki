@@ -62,6 +62,9 @@ One of mandatory arguments is `InitArgument` which can be any Erlang term. You w
 %% Default is 1.
 {connector_childspec_count, non_neg_integer()}
 
+%% For more info about connector_childspec_count and connector_childspec_plan
+%% see https://github.com/Pouriya-Jahanbakhsh/director
+
 %% ---------------------------------------------------------------------
 %% Only for client connection-pool implementation:
 
