@@ -196,10 +196,12 @@ Metadata is an Erlang record containing useful values.
                                  % did not receive any Erlang message, but in other 
                                  % callbacks is the last message that process receives.
 
-                 ,last_callback} % in connector_init/2 it's 'undefined' because process 
+                 ,last_callback  % in connector_init/2 it's 'undefined' because process 
                                  % did not call other callbacks, but after this it will
                                  % be 'connector_init' and after that it's last callback
                                  % which process calls.
+
+                 ,address}       % sockerl_types:address()
 ```
 
 If you don't want to define metadata record or include it, use API of [sockerl_metadata](https://github.com/Pouriya-Jahanbakhsh/sockerl/blob/master/src/sockerl_metadata.erl) module.  
