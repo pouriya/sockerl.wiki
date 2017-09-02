@@ -4,7 +4,7 @@
 
 ##### Git
 ```sh
-~ $ git clone --branch 17.9 https://github.com/Pouriya-Jahanbakhsh/sockerl.git
+~ $ git clone --branch 17.9.2 https://github.com/Pouriya-Jahanbakhsh/sockerl.git
 ```
 
 # Download compiled
@@ -15,24 +15,24 @@ For compiled source and its dependencies download **lib.tar.gz** from [**Release
 ##### Rebar3
 Put this in `deps` in `rebar.config`:
 ```erlang
-{sockerl, "17.9"}
+{sockerl, "17.9.2"}
 ```
 
 
 ##### Rebar
 Put this in `deps` in `rebar.config`:  
 ```erlang
-{sockerl, ".*", {git, "https://github.com/Pouriya-Jahanbakhsh/sockerl.git", {tag, "17.9"}}}
+{sockerl, ".*", {git, "https://github.com/Pouriya-Jahanbakhsh/sockerl.git", {tag, "17.9.2"}}}
 ```
 
 ##### Mix
 Put this in deps in `mix.exs`:  
 ```erlang
-{:sockerl, "~> 17.9"}
+{:sockerl, "~> 17.9.2"}
 ```
 
 
 #### erlang.mk
 ```sh
-dep_sockerl = hex 17.9
+dep_sockerl = hex 17.9.2
 ```
